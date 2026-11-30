@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Depo Air Almira RO</title>
+<link rel="stylesheet" href="style.css">
+<style>
+
+</style>
+</head>
+<body>
+<header><div class="w"><span class="logo">💧 Almira RO</span>
+<nav><a href="#produk">Produk</a><a href="#alur">Cara Pesan</a><a href="#pesan">Pesan</a><a href="#faq">FAQ</a></nav></div></header>
+
+<main class="w">
+<div class="hero">
+<span class="badge" id="status">Memeriksa jam buka…</span>
+<h1>Air minum isi ulang, bersih &amp; diantar ke rumah</h1>
+<p>Pilih produk, isi alamat, lalu kirim pesanan lewat WhatsApp. Tanpa daftar akun.</p>
+<a class="btn" href="#pesan">Pesan Sekarang</a>
+</div>
+
+<section id="alur">
+<h2>Cara Pesan</h2><p class="sub">Hanya 4 langkah, kurang dari 1 menit.</p>
+<div class="grid">
+<div class="card"><div class="num">1</div><h3>Pilih produk</h3><p>Tambah jumlah galon atau dus di bagian Produk.</p></div>
+<div class="card"><div class="num">2</div><h3>Isi data</h3><p>Nama, nomor HP, dan pilih antar atau ambil sendiri.</p></div>
+<div class="card"><div class="num">3</div><h3>Kirim via WhatsApp</h3><p>Pesanan otomatis tersusun rapi, tinggal tekan kirim.</p></div>
+<div class="card"><div class="num">4</div><h3>Terima &amp; bayar</h3><p>Kurir datang, bayar tunai atau transfer saat barang tiba.</p></div>
+</div>
+</section>
+
+<section id="produk">
+<h2>Produk &amp; Harga</h2><p class="sub">Tekan + atau − untuk mengatur jumlah. Total terhitung otomatis.</p>
+<div class="grid" id="products"></div>
+</section>
+
+<section id="pesan">
+<h2>Form Pemesanan</h2><p class="sub">Ringkasan pesanan akan dikirim ke WhatsApp depo.</p>
+<div class="card">
+<div id="sum" class="row">Belum ada produk dipilih.</div>
+<label for="nama">Nama</label><input id="nama" placeholder="Nama Anda">
+<label for="hp">Nomor HP</label><input id="hp" inputmode="tel" placeholder="08xxxxxxxxxx">
+<label for="mode">Pengambilan</label>
+<select id="mode"><option value="antar">Diantar ke rumah (+ ongkir)</option><option value="ambil">Ambil sendiri di depo (gratis)</option></select>
+<div id="alamatBox"><label for="alamat">Alamat lengkap</label><textarea id="alamat" rows="3" placeholder="Jalan, nomor rumah, patokan"></textarea></div>
+<label for="bayar">Pembayaran</label>
+<select id="bayar"><option>Tunai saat barang tiba</option><option>Transfer</option><option>QRIS</option></select>
+<div class="tot"><span>Total</span><span id="total">Rp0</span></div>
+<div class="err" id="err"></div>
+<button class="btn" id="kirim" style="width:100%">Kirim via WhatsApp</button>
+</div>
+</section>
+
+<section>
+<h2>Kenapa Air Kami Aman?</h2>
+<div class="grid">
+<div class="card"><h3>Filter bertahap</h3><p>Air melewati penyaringan pasir, karbon, dan mikrofilter.</p></div>
+<div class="card"><h3>UV &amp; Ozon</h3><p>Membunuh bakteri sebelum dimasukkan ke galon.</p></div>
+<div class="card"><h3>Galon dicuci</h3><p>Setiap galon dibilas dan disterilkan sebelum diisi.</p></div>
+</div>
+</section>
+
+<section id="faq">
+<h2>Pertanyaan Umum</h2>
+<details><summary>Berapa lama pesanan sampai?</summary><p>Rata-rata 30–60 menit pada jam operasional, tergantung jarak.</p></details>
+<details><summary>Apakah ada minimal pemesanan?</summary><p>Antar gratis ongkir untuk pembelian di atas Rp50.000, di bawah itu dikenakan ongkir.</p></details>
+<details><summary>Bagaimana jika galon saya bocor?</summary><p>Hubungi kami lewat WhatsApp, galon akan diganti.</p></details>
+<details><summary>Bisa bayar pakai transfer?</summary><p>Bisa. Nomor rekening dikirim lewat WhatsApp setelah pesanan dikonfirmasi.</p></details>
+</section>
+</main>
+
+<footer>
+<div>📍 Jl. Contoh No. 1, Jember · 🕖 Buka setiap hari 07.00–20.00</div>
+<div>© 2026 Depo Air Tirta Bening</div>
+</footer>
+
+
+<script src="script.js"></script>
+</body>
+</html>
