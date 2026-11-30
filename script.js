@@ -2,9 +2,7 @@
 var CFG={wa:"6281234567890",buka:7,tutup:20,ongkir:5000,gratisOngkir:50000};
 var P=[
 {id:"isi",n:"Isi Ulang Galon 19L",p:6000,d:"Bawa galon sendiri"},
-{id:"baru",n:"Galon + Isi (baru)",p:55000,d:"Galon baru beserta isi"},
-{id:"dus",n:"Air Gelas (1 dus)",p:22000,d:"48 gelas × 240 ml"},
-{id:"botol",n:"Air Botol 600ml (1 dus)",p:42000,d:"24 botol"}
+{id:"baru",n:"Galon (baru) + Isi ulang",p:10000,d:"Galon baru beserta isi ulang"},
 ];
 var Q={};
 function rp(n){return "Rp"+n.toLocaleString("id-ID")}
