@@ -1,7 +1,8 @@
 // ====== PENGATURAN (ubah sesuai depo Anda) ======
-var CFG={wa:"6281234567890",buka:7,tutup:20,ongkir:5000,gratisOngkir:50000};
+var CFG={wa:"6281234567890",buka:5,tutup:17};
 var P=[
-{id:"isi",n:"Isi Ulang Galon 19L",p:4000,d:"Bawa galon sendiri"},
+{id:"isi-antar",n:"Isi Ulang Galon 19L",p:5000,d:"Antar ke rumah"},
+{id:"isi-bawa",n:"Isi Ulang Galon 19L",p:4000,d:"Bawa galon ke rumah"},
 {id:"baru",n:"Galon (baru) + Isi ulang",p:10000,d:"Galon baru beserta isi ulang"},
 ];
 var Q={};
@@ -26,12 +27,11 @@ function hitung(){
   var sub=0,lines=[];
   P.forEach(function(x){if(Q[x.id]>0){sub+=Q[x.id]*x.p;lines.push(Q[x.id]+" × "+x.n)}});
   var antar=$("mode").value==="antar";
-  var ong=(antar&&sub>0&&sub<CFG.gratisOngkir)?CFG.ongkir:0;
-  $("sum").innerHTML=lines.length?"<div style='width:100%'>"+lines.map(function(l){return "<div>"+l+"</div>"}).join("")+
-   (antar&&sub>0?"<div style='margin-top:6px'>Ongkir: "+(ong?rp(ong):"Gratis")+"</div>":"")+"</div>":"Belum ada produk dipilih.";
-  $("total").textContent=rp(sub+ong);
-  $("alamatBox").style.display=antar?"block":"none";
-  return {sub:sub,ong:ong,lines:lines,antar:antar};
+ 
+  $("sum").innerHTML=lines.length?"<div style='width:100%'>"+lines.map(function(l){return "<div>"+l+"</div>"}).join("")+"</div>":"Belum ada produk dipilih.";
+$("total").textContent=rp(sub);
+$("alamatBox").style.display=antar?"block":"none";
+return {sub:sub,lines:lines,antar:antar};
 }
 $("mode").addEventListener("change",hitung);
 
@@ -44,14 +44,28 @@ $("kirim").addEventListener("click",function(){
   else if(h.antar&&!al)m="Alamat wajib diisi untuk pengantaran.";
   err.style.display=m?"block":"none";err.textContent=m;if(m)return;
   var t="Halo Depo Tirta Bening, saya mau pesan:\n"+h.lines.join("\n")+
-   "\n\nTotal: "+rp(h.sub+h.ong)+(h.antar?" (ongkir "+(h.ong?rp(h.ong):"gratis")+")":"")+
-   "\nNama: "+nama+"\nHP: "+hp+"\nPengambilan: "+(h.antar?"Diantar\nAlamat: "+al:"Ambil sendiri")+
-   "\nPembayaran: "+$("bayar").value;
+ "\n\nTotal: "+rp(h.sub)+
+ "\nNama: "+nama+"\nHP: "+hp+"\nPengambilan: "+(h.antar?"Diantar\nAlamat: "+al:"Ambil sendiri")+
+ "\nPembayaran: "+$("bayar").value;
   window.open("https://wa.me/"+CFG.wa+"?text="+encodeURIComponent(t),"_blank");
 });
 
 (function(){
   var j=new Date().getHours(),b=j>=CFG.buka&&j<CFG.tutup,s=$("status");
-  s.textContent=b?"🟢 Buka sekarang · sampai "+CFG.tutup+".00":"🔴 Tutup · buka "+CFG.buka+".00";
+  s.textContent=b?"🟢 Buka sekarang · sampai "+CFG.tutup+".00":"🔴 Tutup · buka "+CFG.buka+".30";
 })();
 hitung();
+var burger=$("burger"), menu=$("menu");
+burger.addEventListener("click",function(){
+  var open=menu.classList.toggle("open");
+  burger.classList.toggle("open",open);
+  burger.setAttribute("aria-expanded",open);
+});
+// tutup menu setelah salah satu link diklik
+menu.addEventListener("click",function(e){
+  if(e.target.tagName==="A"){
+    menu.classList.remove("open");
+    burger.classList.remove("open");
+    burger.setAttribute("aria-expanded","false");
+  }
+});
