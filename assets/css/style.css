@@ -1,305 +1,315 @@
-:root{
-    --bg:#f4faff;
-    --card:#fff;
-    --tx:#0f2a3d;
-    --mut:#5b7385;
-    --pri:#0b7fc4;
-    --pri2:#e3f3fd;
-    --bd:#d5e6f2;
-    color-scheme:light;
+  :root{
+      --bg:#f4faff;
+      --card:#fff;
+      --tx:#0f2a3d;
+      --mut:#5b7385;
+      --pri:#0b7fc4;
+      --pri2:#e3f3fd;
+      --bd:#d5e6f2;
+      color-scheme:light;
+      box-sizing:border-box;
+      padding-top:env(safe-area-inset-top,0px);
+      padding-bottom:env(safe-area-inset-bottom,0px)}
+
+  @media (prefers-color-scheme:dark){
+      :root:not([data-theme="light"]){
+          --bg:#0c1a24;
+          --card:#12283a;
+          --tx:#e6f2fa;
+          --mut:#93aebf;
+          --pri:#4db3f0;
+          --pri2:#16384f;
+          --bd:#234a63;
+          color-scheme:dark}
+        }
+          
+  *{
     box-sizing:border-box;
-    padding-top:env(safe-area-inset-top,0px);
-    padding-bottom:env(safe-area-inset-bottom,0px)}
+  }
 
-@media (prefers-color-scheme:dark){
-    :root:not([data-theme="light"]){
-        --bg:#0c1a24;
-        --card:#12283a;
-        --tx:#e6f2fa;
-        --mut:#93aebf;
-        --pri:#4db3f0;
-        --pri2:#16384f;
-        --bd:#234a63;
-        color-scheme:dark}
-      }
-        
-*{
-  box-sizing:border-box;
-}
+  body{
+    margin:0;
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:var(--bg);
+    color:var(--tx);
+    line-height:1.55;
+  }
 
-body{
-  margin:0;
-  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  background:var(--bg);
-  color:var(--tx);
-  line-height:1.55;
-}
+  .w{
+    max-width:960px;
+    margin:0 auto;
+    padding:0 18px
+  }
 
-.w{
-  max-width:960px;
-  margin:0 auto;
-  padding:0 18px
-}
-
-header{
-  background:var(--card);
-  border-bottom:1px solid var(--bd);
-  position:sticky;
-  top:env(safe-area-inset-top,0px);
-  z-index:5;
-}
-header .w{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  height:56px;
-  max-width:none; /* hapus batas 960px di navbar */
-  margin:0; /* hapus margin auto di navbar */
-  padding:0 30px; /* tambahkan padding kiri dan kanan di navbar */
-}
-
-.logo{
-  font-weight:700;
-  color:var(--pri);
-}
-
-nav a{
-  margin-left:14px;
-  color:var(--mut);
-  text-decoration:none;
-  font-size:14px;
-  transition:color .25s;
-}
-
-nav a:hover{
-  color:var(--pri);
-}
-
-.hero{
-  padding:48px 0 36px;
-  text-align:center;
-}
-
-.hero h1{
-  font-size:clamp(28px,6vw,42px);
-  margin:0 0 10px;
-}
-
-.hero p{
-  color:var(--mut);
-  max-width:520px;
-  margin:0 auto 20px;
-}
-
-.btn{
-  display:inline-block;
-  background:var(--pri);
-  color:#fff;
-  border:0;
-  padding:12px 22px;
-  border-radius:10px;
-  font-size:16px;
-  cursor:pointer;
-  text-decoration:none;
-  font-weight:600;
-}
-
-.btn.o{
-  background:var(--pri2);
-  color:var(--pri);
-}
-
-.badge{
-  display:inline-block;
-  padding:4px 12px;
-  border-radius:99px;
-  font-size:13px;
-  background:var(--pri2);
-  color:var(--pri);
-  margin-bottom:14px;
-}
-
-section{
-  padding:30px 0;
-}
-
-h2{
-  font-size:24px;
-  margin:0 0 6px;
-}
-
-.sub{
-  color:var(--mut);
-  margin:0 0 18px;
-}
-.grid{
-  display:grid;
-  gap:14px;
-  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
-}
-.card{
-  background:var(--card);
-  border:1px solid var(--bd);
-  border-radius:14px;
-  padding:16px;
-}
-.num{
-  width:30px;
-  height:30px;
-  border-radius:50%;
-  background:var(--pri);
-  color:#fff;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-weight:700;
-  margin-bottom:8px;
-}
-.card h3{
-  margin:0 0 4px;
-  font-size:17px;
-}
-.card p{
-  margin:0;
-  color:var(--mut);
-  font-size:14px;
-}
-
-.price{
-  font-weight:700;
-  color:var(--pri);
-  margin:6px 0;
-}
-
-.qty{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  margin-top:8px;
-}
-
-.qty button{
-  width:34px;
-  height:34px;
-  border-radius:8px;
-  border:1px solid var(--bd);
-  background:var(--pri2);
-  color:var(--pri);
-  font-size:18px;
-  cursor:pointer;
-}
-
-.qty span{
-  min-width:24px;
-  text-align:center;
-  font-weight:600;
-}
-
-label{
-  display:block;
-  font-size:14px;
-  font-weight:600;
-  margin:12px 0 4px;
-}
-
-input,select,textarea{
-  width:100%;
-  padding:10px;
-  border-radius:8px;
-  border:1px solid var(--bd);
-  background:var(--bg);
-  color:var(--tx);
-  font:inherit;
-}
-.tot{
-  display:flex;
-  justify-content:space-between;
-  font-size:18px;
-  font-weight:700;
-  margin:16px 0 10px;
-}
-.row{
-  display:flex;
-  justify-content:space-between;
-  font-size:14px;
-  color:var(--mut);
-}
-details{
-  background:var(--card);
-  border:1px solid var(--bd);
-  border-radius:10px;
-  padding:12px 14px;
-  margin-bottom:8px;
-}
-summary{
-  cursor:pointer;
-  font-weight:600;
-}
-details p{
-  margin:8px 0 0;
-  color:var(--mut);
-  font-size:14px;
-}
-
-footer{text-align:center;color:var(--mut);font-size:13px;padding:26px 0 40px}
-.err{color:#d33;font-size:13px;display:none}
-.nav{
-  position:sticky; top:0; z-index:50;
-  display:flex; align-items:center; justify-content:space-between;
-  padding:14px 20px;
-  background:#102338; /* samakan dengan warna navbar Anda */
-}
-
-.menu{display:flex; gap:24px}
-.menu a{color:#9fb3c8; text-decoration:none}
-
-/* tombol hamburger: disembunyikan di desktop */
-/* tombol burger: disembunyikan di desktop */
-.burger{
-  display:none;
-  background:none;
-  border:0;
-  cursor:pointer;
-  width:32px;
-  height:32px;
-  flex-direction:column;
-  justify-content:center;
-  gap:6px;
-  padding:4px;
-}
-.burger span{
-  display:block;
-  height:2px;
-  width:100%;
-  background:var(--tx);
-  border-radius:2px;
-  transition:transform .25s, opacity .25s;
-}
-/* berubah jadi X saat terbuka */
-.burger.open span:nth-child(1){transform:translateY(8px) rotate(45deg)}
-.burger.open span:nth-child(2){opacity:0}
-.burger.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
-
-/* tampilan HP */
-@media (max-width:768px){
-  .burger{display:flex}
-
-  nav{
-    display:none;
-    position:absolute;
-    top:100%;
-    left:0;
-    right:0;
-    flex-direction:column;
+  header{
     background:var(--card);
     border-bottom:1px solid var(--bd);
+    position:sticky;
+    top:env(safe-area-inset-top,0px);
+    z-index:5;
   }
-  nav.open{display:flex}
+  header .w{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    height:56px;
+    max-width:none; /* hapus batas 960px di navbar */
+    margin:0; /* hapus margin auto di navbar */
+    padding:0 30px; /* tambahkan padding kiri dan kanan di navbar */
+  }
+
+  .logo{
+    font-weight:700;
+    color:var(--pri);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    text-decoration: none;
+  }
+
+  .logo img{
+  height:40px;            /* lebih kecil dari tinggi navbar 56px */
+  width:auto;             /* proporsi tetap */
+  display:block;
+}
 
   nav a{
-    margin:0;
-    padding:16px 20px;
-    border-top:1px solid var(--bd);
-    font-size:15px;
+    margin-left:14px;
+    color:var(--mut);
+    text-decoration:none;
+    font-size:14px;
+    transition:color .25s;
   }
-}
+
+  nav a:hover{
+    color:var(--pri);
+  }
+
+  .hero{
+    padding:48px 0 36px;
+    text-align:center;
+  }
+
+  .hero h1{
+    font-size:clamp(28px,6vw,42px);
+    margin:0 0 10px;
+  }
+
+  .hero p{
+    color:var(--mut);
+    max-width:520px;
+    margin:0 auto 20px;
+  }
+
+  .btn{
+    display:inline-block;
+    background:var(--pri);
+    color:#fff;
+    border:0;
+    padding:12px 22px;
+    border-radius:10px;
+    font-size:16px;
+    cursor:pointer;
+    text-decoration:none;
+    font-weight:600;
+  }
+
+  .btn.o{
+    background:var(--pri2);
+    color:var(--pri);
+  }
+
+  .badge{
+    display:inline-block;
+    padding:4px 12px;
+    border-radius:99px;
+    font-size:13px;
+    background:var(--pri2);
+    color:var(--pri);
+    margin-bottom:14px;
+  }
+
+  section{
+    padding:30px 0;
+  }
+
+  h2{
+    font-size:24px;
+    margin:0 0 6px;
+  }
+
+  .sub{
+    color:var(--mut);
+    margin:0 0 18px;
+  }
+  .grid{
+    display:grid;
+    gap:14px;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  }
+  .card{
+    background:var(--card);
+    border:1px solid var(--bd);
+    border-radius:14px;
+    padding:16px;
+  }
+  .num{
+    width:30px;
+    height:30px;
+    border-radius:50%;
+    background:var(--pri);
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:700;
+    margin-bottom:8px;
+  }
+  .card h3{
+    margin:0 0 4px;
+    font-size:17px;
+  }
+  .card p{
+    margin:0;
+    color:var(--mut);
+    font-size:14px;
+  }
+
+  .price{
+    font-weight:700;
+    color:var(--pri);
+    margin:6px 0;
+  }
+
+  .qty{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-top:8px;
+  }
+
+  .qty button{
+    width:34px;
+    height:34px;
+    border-radius:8px;
+    border:1px solid var(--bd);
+    background:var(--pri2);
+    color:var(--pri);
+    font-size:18px;
+    cursor:pointer;
+  }
+
+  .qty span{
+    min-width:24px;
+    text-align:center;
+    font-weight:600;
+  }
+
+  label{
+    display:block;
+    font-size:14px;
+    font-weight:600;
+    margin:12px 0 4px;
+  }
+
+  input,select,textarea{
+    width:100%;
+    padding:10px;
+    border-radius:8px;
+    border:1px solid var(--bd);
+    background:var(--bg);
+    color:var(--tx);
+    font:inherit;
+  }
+  .tot{
+    display:flex;
+    justify-content:space-between;
+    font-size:18px;
+    font-weight:700;
+    margin:16px 0 10px;
+  }
+  .row{
+    display:flex;
+    justify-content:space-between;
+    font-size:14px;
+    color:var(--mut);
+  }
+  details{
+    background:var(--card);
+    border:1px solid var(--bd);
+    border-radius:10px;
+    padding:12px 14px;
+    margin-bottom:8px;
+  }
+  summary{
+    cursor:pointer;
+    font-weight:600;
+  }
+  details p{
+    margin:8px 0 0;
+    color:var(--mut);
+    font-size:14px;
+  }
+
+  footer{text-align:center;color:var(--mut);font-size:13px;padding:26px 0 40px}
+  .err{color:#d33;font-size:13px;display:none}
+  .nav{
+    position:sticky; top:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 20px;
+    background:#102338; /* samakan dengan warna navbar Anda */
+  }
+
+  .menu{display:flex; gap:24px}
+  .menu a{color:#9fb3c8; text-decoration:none}
+
+  /* tombol hamburger: disembunyikan di desktop */
+  /* tombol burger: disembunyikan di desktop */
+  .burger{
+    display:none;
+    background:none;
+    border:0;
+    cursor:pointer;
+    width:32px;
+    height:32px;
+    flex-direction:column;
+    justify-content:center;
+    gap:6px;
+    padding:4px;
+  }
+  .burger span{
+    display:block;
+    height:2px;
+    width:100%;
+    background:var(--tx);
+    border-radius:2px;
+    transition:transform .25s, opacity .25s;
+  }
+  /* berubah jadi X saat terbuka */
+  .burger.open span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+  .burger.open span:nth-child(2){opacity:0}
+  .burger.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+
+  /* tampilan HP */
+  @media (max-width:768px){
+    .burger{display:flex}
+
+    nav{
+      display:none;
+      position:absolute;
+      top:100%;
+      left:0;
+      right:0;
+      flex-direction:column;
+      background:var(--card);
+      border-bottom:1px solid var(--bd);
+    }
+    nav.open{display:flex}
+
+    nav a{
+      margin:0;
+      padding:16px 20px;
+      border-top:1px solid var(--bd);
+      font-size:15px;
+    }
+  }
