@@ -47,7 +47,7 @@ $("kirim").addEventListener("click",function(){
  "\n\nTotal: "+rp(h.sub)+
  "\nNama: "+nama+"\nHP: "+hp+"\nPengambilan: "+(h.antar?"Diantar\nAlamat: "+al:"Ambil sendiri")+
  "\nPembayaran: "+$("bayar").value;
-  window.open("https://wa.me/"+CFG.wa+"?text="+encodeURIComponent(t),"_blank");
+  window.open("https://wa.me/082244423664"+CFG.wa+"?text="+encodeURIComponent(t),"_blank");
 });
 
 (function(){
