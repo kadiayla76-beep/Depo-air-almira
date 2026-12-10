@@ -12,7 +12,7 @@
 <header>
     <div class="w">
         <a href="#" class="logo">
-       <img src="/assets/image/air_a.svg" alt="Logo Depo Air Minum Almira" class="logo">
+       <img src="./assets/image/air_a.svg" alt="Logo Depo Air Minum Almira" class="logo">
        DEPO ALMIRA
         </a>
         
@@ -21,8 +21,8 @@
         </button>
 
             <nav id="menu">
+                <a href="#alur">Cara Pesan</a>
             <a href="#produk">Produk</a>
-            <a href="#alur">Cara Pesan</a>
             <a href="#pesan">Pesan</a>
             </nav>
     </div>
@@ -37,7 +37,8 @@
 </div>
 
     <section id="alur">
-    <h2>Cara Pesan</h2><p class="sub">Hanya 4 langkah, kurang dari 1 menit.</p>
+    <h2>Cara Pesan</h2>
+    <p class="sub">Hanya 4 langkah, kurang dari 5 menit.</p>
         <div class="grid">
             <div class="card">
                 <div class="num">1</div>
@@ -47,9 +48,18 @@
             <div class="card">
                 <div class="num">2</div>
                 <h3>Isi biodata diri</h3>
-                <p>Nama, nomor HP, dan pilih antar atau ambil sendiri.</p></div>
-            <div class="card"><div class="num">3</div><h3>Kirim via WhatsApp</h3><p>Pesanan otomatis tersusun rapi, tinggal tekan kirim.</p></div>
-            <div class="card"><div class="num">4</div><h3>Terima &amp; bayar</h3><p>Bisa bayar tunai atau menggunakan QRIS</p></div>
+                <p>Nama, nomor HP, dan pilih antar atau ambil sendiri.</p>
+            </div>
+            <div class="card">
+                <div class="num">3</div>
+                <h3>Kirim via WhatsApp</h3>
+                <p>Pesanan otomatis tersusun rapi, tinggal tekan kirim.</p>
+            </div>
+            <div class="card">
+                <div class="num">4</div>
+                <h3>Terima &amp; bayar</h3>
+                <p>Bisa bayar tunai atau menggunakan QRIS</p>
+            </div>
         </div>
     </section>
 
@@ -65,12 +75,12 @@
 
     <div class="card">
         <div id="sum" class="row">Belum ada produk dipilih.</div>
-        <!-- masukan nama lengkap -->
+        <!-- masukan nama -->
         <label for="nama">Nama</label>
         <input id="nama" placeholder="Nama Anda">
         <!-- masukkan no hp -->
         <label for="hp">Nomor HP</label>
-        <input id="hp" inputmode="tel" placeholder="08xxxxxxxxxx">
+        <input id="hp" inputmode="tel" placeholder="628xxxxxxxxxx">
         <!-- ambil sendiri/kirim -->
         <label for="mode">Pengambilan</label>
         <select id="mode">
@@ -80,7 +90,7 @@
         <!-- alamat lengkap -->
         <div id="alamatBox">
             <label for="alamat">Alamat lengkap</label>
-            <textarea id="alamat" rows="3" placeholder="Jalan atau patokan"></textarea>
+            <textarea id="alamat" rows="3" placeholder="Jalan atau ancer ancer"></textarea>
         </div>
         <!-- pembayaran -->
         <label for="bayar">Pembayaran</label>
@@ -95,7 +105,7 @@
         </div>
         <!-- pesan dikirim wa -->
         <div class="err" id="err"></div>
-        <button class="btn" id="kirim" style="width:100%">Kirim via WhatsApp</button>
+        <button class="btn" id="kirim">Kirim via WhatsApp</button>
     </div>
     </section>
 
