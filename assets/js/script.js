@@ -52,8 +52,8 @@ $("kirim").addEventListener("click",function(){
 
 (function(){
   var d=new Date(), menit=d.getHours()*60+d.getMinutes(),
-      b=menit>=5*60+30 && menit<17*60, s=$("status");
-  s.textContent=b?"🟢 Buka sekarang · sampai 17.00":"🔴 Tutup · buka 05.30";
+      b=menit>=5*60+30 && menit<16*60+40, s=$("status");
+  s.textContent=b?"🟢 Buka sekarang · sampai 16.40":"🔴 Tutup · buka 05.30";
 })();
 hitung();
 var burger=$("burger"), menu=$("menu");
