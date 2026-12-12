@@ -1,5 +1,5 @@
 // ====== PENGATURAN (ubah sesuai depo Anda) ======
-var CFG={wa:"6281234567890",buka:5,tutup:17};
+var CFG={wa:"6282244423664",buka:5,tutup:17};
 var P=[
 {id:"isi-antar",n:"Isi Ulang Galon 19L",p:5000,d:"Antar ke rumah"},
 {id:"isi-bawa",n:"Isi Ulang Galon 19L",p:4000,d:"Bawa galon ke rumah"},
@@ -43,16 +43,17 @@ $("kirim").addEventListener("click",function(){
   else if(!/^[0-9+\s-]{9,15}$/.test(hp))m="Nomor HP tidak valid.";
   else if(h.antar&&!al)m="Alamat wajib diisi untuk pengantaran.";
   err.style.display=m?"block":"none";err.textContent=m;if(m)return;
-  var t="Halo Depo Tirta Bening, saya mau pesan:\n"+h.lines.join("\n")+
+  var t="Halo Depo Air Minum Almira, saya mau pesan:\n"+h.lines.join("\n")+
  "\n\nTotal: "+rp(h.sub)+
  "\nNama: "+nama+"\nHP: "+hp+"\nPengambilan: "+(h.antar?"Diantar\nAlamat: "+al:"Ambil sendiri")+
  "\nPembayaran: "+$("bayar").value;
-  window.open("https://wa.me/+6282244423664"+CFG.wa+"?text="+encodeURIComponent(t),"_blank");
+ window.open("https://wa.me/"+CFG.wa+"?text="+encodeURIComponent(t),"_blank");
 });
 
 (function(){
-  var j=new Date().getHours(),b=j>=CFG.buka&&j<CFG.tutup,s=$("status");
-  s.textContent=b?"🟢 Buka sekarang · sampai "+CFG.tutup+".00":"🔴 Tutup · buka "+CFG.buka+".30";
+  var d=new Date(), menit=d.getHours()*60+d.getMinutes(),
+      b=menit>=5*60+30 && menit<17*60, s=$("status");
+  s.textContent=b?"🟢 Buka sekarang · sampai 17.00":"🔴 Tutup · buka 05.30";
 })();
 hitung();
 var burger=$("burger"), menu=$("menu");

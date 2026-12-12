@@ -64,7 +64,7 @@
 
   .logo{
     font-weight:700;
-    color:var(--pri);
+    color:white;
     display:flex;
     align-items:center;
     gap:10px;
