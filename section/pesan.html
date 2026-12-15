@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pesan - Depo Air Almira RO</title>
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/navbar.css">
+<link rel="stylesheet" href="/assets/css/footer.css">
+<script src="/assets/js/navbar.js" defer></script>
+<script src="/assets/js/footer.js" defer></script>
+</head>
+<body>
+
+<header>
+  <div class="w">
+    <a href="/index.html" class="logo">
+      <img src="/assets/image/air_a_animated.svg" alt="Logo Depo Air Minum Almira">
+      <h4>DEPO AIR MINUM ALMIRA</h4>
+    </a>
+
+    <button id="burger" class="burger" aria-label="Buka menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav id="menu">
+      <a href="/index.html">Beranda</a>
+      <a href="/section/produk.html">Produk</a>
+      <a href="/section/pesan.html" class="active">Pesan</a>
+    </nav>
+  </div>
+</header>
+
+<main class="w">
+  <section id="pesan">
+    <h2>Form Pemesanan</h2>
+    <p class="sub">Ringkasan pesanan akan dikirim ke WhatsApp Pemilik Depo Air.</p>
+
+    <div class="card">
+      <div id="sum" class="row">Belum ada produk dipilih.</div>
+
+      <!-- masukkan nama -->
+      <label for="nama">Nama</label>
+      <input id="nama" placeholder="Nama Anda">
+
+      <!-- masukkan no hp -->
+      <label for="hp">Nomor HP</label>
+      <input id="hp" inputmode="tel" placeholder="628xxxxxxxxxx">
+
+      <!-- ambil sendiri / diantar -->
+      <label for="mode">Pengambilan</label>
+      <select id="mode">
+        <option value="antar">Diantar ke rumah</option>
+        <option value="ambil">Ambil sendiri di depo</option>
+      </select>
+
+      <!-- alamat lengkap -->
+      <div id="alamatBox">
+        <label for="alamat">Alamat lengkap</label>
+        <textarea id="alamat" rows="3" placeholder="Jalan atau ancer ancer"></textarea>
+      </div>
+
+      <!-- pembayaran -->
+      <label for="bayar">Pembayaran</label>
+      <select id="bayar">
+        <option>Tunai saat barang tiba</option>
+        <option>QRIS</option>
+      </select>
+
+      <!-- total -->
+      <div class="tot">
+        <span>Total</span>
+        <span id="total">Rp0</span>
+      </div>
+
+      <!-- pesan error + tombol kirim -->
+      <div class="err" id="err"></div>
+      <button class="btn" id="kirim">Kirim via WhatsApp</button>
+    </div>
+
+    <p class="sub" style="margin-top:14px">
+      Belum pilih galon? <a href="/section/produk.html">Pilih produk dulu</a>
+    </p>
+  </section>
+</main>
+
+ <footer class="footer">
+  <div class="footer-container">
+
+    <!-- Kolom 1: brand -->
+    <div class="footer-col">
+      <div class="brand-row">
+        <img src="/assets/image/air_a_animated.svg" alt="Logo Depo Air Minum Almira" class="footer-logo">
+        <h3>Depo Air Minum Almira</h3>
+      </div>
+      <p>Air minum isi ulang bersih, disaring bertahap, UV &amp; Ozon, dan Reverse Osmosis.</p>
+    </div>
+
+    <!-- Kolom 2: kontak -->
+    <div class="footer-col">
+      <h3>Hubungi Kami</h3>
+      <p><strong>WhatsApp:</strong> <a href="https://wa.me/6282244423664" target="_blank">+62 822-4442-3664</a></p>
+      <p><strong>Instagram:</strong> <a href="https://instagram.com/_oidik" target="_blank">@_oidik</a></p>
+      <p><strong>Alamat:</strong> <a href="https://maps.app.goo.gl/bkGxfpwSQCk7sgub8" target="_blank">Jl. Lumajang-Puger</a></p>
+      <p><strong>Buka:</strong> Setiap hari 05.30–16.30</p>
+    </div>
+
+    <!-- Kolom 3: peta -->
+    <div class="footer-col">
+      <h3>Lokasi</h3>
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3660.082163459665!2d113.49194457464921!3d-8.307390791727986!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd68547282e1f7d%3A0x487847c2014e217e!2sDepo%20air%20minum%20ALMIRA%2C%20Jambearum!5e1!3m2!1sid!2sid!4v1797071133819!5m2!1sid!2sid" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>
+
+  </div>
+
+  <!-- hak cipta -->
+  <div class="footer-bottom">
+    <i>© 2026 Depo Air Minum Almira. All rights reserved.</i>
+  </div>
+</footer>
+
+<script src="/assets/js/script.js"></script>
+</body>
+</html>

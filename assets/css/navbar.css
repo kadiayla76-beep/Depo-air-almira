@@ -1,0 +1,91 @@
+header{
+    background:var(--card);
+    border-bottom:1px solid var(--bd);
+    position:sticky;
+    top:env(safe-area-inset-top,0px);
+    z-index:5;
+  }
+  header .w{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    height:56px;
+    max-width:none; /* hapus batas 960px di navbar */
+    margin:0; /* hapus margin auto di navbar */
+    padding:0 30px; /* tambahkan padding kiri dan kanan di navbar */
+  }
+  .logo{
+    font-weight:700;
+    color:white;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    text-decoration: none;
+  }
+
+  .logo img{
+  height:40px;            /* lebih kecil dari tinggi navbar 56px */
+  width:auto;             /* proporsi tetap */
+  display:block;
+}
+nav a{
+    margin-left:14px;
+    color:var(--mut);
+    text-decoration:none;
+    font-size:14px;
+    transition:color .25s;
+  }
+
+  nav a:hover{
+    color:var(--pri);
+  }
+  /* tombol hamburger: disembunyikan di desktop */
+  /* tombol burger: disembunyikan di desktop */
+  .burger{
+    display:none;
+    background:none;
+    border:0;
+    cursor:pointer;
+    width:32px;
+    height:32px;
+    flex-direction:column;
+    justify-content:center;
+    gap:6px;
+    padding:4px;
+  }
+  .burger span{
+    display:block;
+    height:2px;
+    width:100%;
+    background:var(--tx);
+    border-radius:2px;
+    transition:transform .25s, opacity .25s;
+  }
+  /* berubah jadi X saat terbuka */
+  .burger.open span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+  .burger.open span:nth-child(2){opacity:0}
+  .burger.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+
+  /* tampilan HP */
+  @media (max-width:768px){
+    .burger{display:flex}
+
+    nav{
+      display:none;
+      position:absolute;
+      top:100%;
+      left:0;
+      right:0;
+      flex-direction:column;
+      background:var(--card);
+      border-bottom:1px solid var(--bd);
+    }
+    nav.open{display:flex}
+
+    nav a{
+      margin:0;
+      padding:16px 20px;
+      border-top:1px solid var(--bd);
+      font-size:15px;
+    }
+  }
