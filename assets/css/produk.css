@@ -1,0 +1,56 @@
+.produk {
+  max-width: 1108px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 40px 16px;
+  box-sizing: border-box;
+}
+
+.produk p {
+  color: #94a9bc;
+}
+
+.daftar-produk {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+.kartu {
+  background: #12273a;
+  border: 1px solid #214a66;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.harga {
+  color: #4cb8ff;
+  font-weight: bold;
+}
+
+.jumlah {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.jumlah button {
+  width: 40px;
+  height: 40px;
+  background: #163750;
+  color: #4cb8ff;
+  border: 1px solid #214a66;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-lanjut {
+  display: block;
+  margin-top: 22px;
+  padding: 18px 26px;
+  background: #03346e;
+  color: white;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: bold;
+}
