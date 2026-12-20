@@ -3,11 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Produk - Depo Air Almira RO</title>
+<title>Pesan - Depo Air Almira RO</title>
 <link rel="stylesheet" href="/assets/css/style.css">
 <link rel="stylesheet" href="/assets/css/navbar.css">
 <link rel="stylesheet" href="/assets/css/footer.css">
-<link rel="stylesheet" href="/assets/css/produk.css">
 <script src="/assets/js/navbar.js" defer></script>
 </head>
 <body>
@@ -19,29 +18,74 @@
       <h4>DEPO AIR MINUM ALMIRA</h4>
     </a>
 
-    <button id="burger" class="burger" aria-label="Buka menu">
-      <span></span><span></span><span></span>
+    <button id="burger" class="burger" aria-label="Buka menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
     </button>
 
     <nav id="menu">
       <a href="/index.html">Beranda</a>
-      <a href="/section/produk.html" class="active">Produk</a>
-      <a href="/section/pesan.html">Pesan</a>
+      <a href="/pages/produk.html">Produk</a>
+      <a href="/pages/pesan.html" class="active">Pesan</a>
     </nav>
   </div>
 </header>
 
 <main class="w">
-  <section id="produk">
-    <h2>Harga</h2>
-    <p class="sub">Tekan + atau − untuk mengatur jumlah. Total terhitung otomatis.</p>
-    <div class="grid" id="products"></div>
+  <section id="pesan">
+    <h2>Form Pemesanan</h2>
+    <p class="sub">Ringkasan pesanan akan dikirim ke WhatsApp Pemilik Depo Air.</p>
 
-    <a class="btn" href="/section/pesan.html" style="margin-top:18px">Lanjut ke Pemesanan</a>
+    <div class="card">
+      <div id="sum" class="row">Belum ada produk dipilih.</div>
+
+      <!-- masukkan nama -->
+      <label for="nama">Nama</label>
+      <input id="nama" placeholder="Nama Anda">
+
+      <!-- masukkan no hp -->
+      <label for="hp">Nomor HP</label>
+      <input id="hp" inputmode="tel" placeholder="628xxxxxxxxxx">
+
+      <!-- ambil sendiri / diantar -->
+      <label for="mode">Pengambilan</label>
+      <select id="mode">
+        <option value="antar">Diantar ke rumah</option>
+        <option value="ambil">Ambil sendiri di depo</option>
+      </select>
+
+      <!-- alamat lengkap -->
+      <div id="alamatBox">
+        <label for="alamat">Alamat lengkap</label>
+        <textarea id="alamat" rows="3" placeholder="Jalan atau ancer ancer"></textarea>
+      </div>
+
+      <!-- pembayaran -->
+      <label for="bayar">Pembayaran</label>
+      <select id="bayar">
+        <option>Tunai saat barang tiba</option>
+        <option>QRIS</option>
+      </select>
+
+      <!-- total -->
+      <div class="tot">
+        <span>Total</span>
+        <span id="total">Rp0</span>
+      </div>
+
+      <!-- pesan error + tombol kirim -->
+      <div class="err" id="err"></div>
+      <button class="btn" id="kirim">Kirim via WhatsApp</button>
+    </div>
+
+    <p class="sub" style="margin-top:14px">
+      Belum pilih galon? <a href="/section/produk.html">Pilih produk dulu</a>
+    </p>
   </section>
 </main>
 
-<footer class="footer">
+ <footer class="footer">
   <div class="footer-container">
 
     <!-- Kolom 1: brand -->

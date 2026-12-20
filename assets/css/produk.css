@@ -1,3 +1,21 @@
+/* Mengatur posisi footer agar selalu di bawah */
+html,
+body {
+    min-height: 100%;
+    margin: 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Membuat konten utama mengisi ruang kosong */
+main {
+    flex: 1;
+}
+
 .produk {
   max-width: 1108px;
   width: 100%;
@@ -20,7 +38,9 @@
   background: #12273a;
   border: 1px solid #214a66;
   border-radius: 16px;
-  padding: 20px;
+  padding: 25px;
+   min-height: 170px;
+    box-sizing: border-box;
 }
 
 .harga {
@@ -44,13 +64,22 @@
   cursor: pointer;
 }
 
-.btn-lanjut {
-  display: block;
-  margin-top: 22px;
-  padding: 18px 26px;
-  background: #03346e;
-  color: white;
-  border-radius: 12px;
+.btn {
+  display: inline-block;
+  background: #4cb8ff;
+  color: #12273a;
   text-decoration: none;
+  padding: 12px 24px;
+  border-radius: 8px;
   font-weight: bold;
+  transition: background .25s, color .25s;
+  width: 100%;
+  margin-top: 20px;
+  text-align: center;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
 }

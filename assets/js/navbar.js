@@ -1,15 +1,44 @@
-const burger = document.getElementById('burger');
-  const menu = document.getElementById('menu');
 
-  burger.addEventListener('click', () => {
-    burger.classList.toggle('open');
-    menu.classList.toggle('open');
-  });
+document.addEventListener("DOMContentLoaded", function () {
 
-  // tutup menu setelah salah satu link diklik
-  menu.querySelectorAll('a').forEach(a => {
-    a.addEventListener('click', () => {
-      burger.classList.remove('open');
-      menu.classList.remove('open');
+    const burger = document.getElementById("burger");
+    const menu = document.getElementById("menu");
+
+    // Pastikan elemen tersedia
+    if (!burger || !menu) {
+        console.error("Tombol burger atau menu tidak ditemukan!");
+        return;
+    }
+
+    // Buka dan tutup menu
+    burger.addEventListener("click", function () {
+
+        burger.classList.toggle("open");
+        menu.classList.toggle("open");
+
+        const isOpen = menu.classList.contains("open");
+
+        burger.setAttribute("aria-expanded", isOpen);
+        burger.setAttribute(
+            "aria-label",
+            isOpen ? "Tutup menu" : "Buka menu"
+        );
+
     });
-  });
+
+    // Tutup menu ketika link diklik
+    menu.querySelectorAll("a").forEach(function (link) {
+
+        link.addEventListener("click", function () {
+
+            burger.classList.remove("open");
+            menu.classList.remove("open");
+
+            burger.setAttribute("aria-expanded", "false");
+            burger.setAttribute("aria-label", "Buka menu");
+
+        });
+
+    });
+
+});
