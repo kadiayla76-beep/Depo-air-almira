@@ -1,3 +1,20 @@
+/* =================================
+   PALET WARNA UTAMA ALMIRA
+================================= */
+
+:root {
+    --biru-muda: #BDEBFA;
+    --biru-tua: #12344A;
+    --cokelat-muda: #D9B995;
+    --putih: #F7FBFD;
+    --biru-aksi: #087EAF;
+
+    --teks-utama: #12344A;
+    --teks-kedua: #6B8293;
+
+    --putih-bersih: #FFFFFF;
+    --garis: #E0EDF4;
+}
 /* Mengatur posisi footer agar selalu di bawah */
 html,
 body {
@@ -25,7 +42,7 @@ main {
 }
 
 .produk p {
-  color: #94a9bc;
+  color: var(--teks-kedua);
 }
 
 .daftar-produk {
@@ -35,8 +52,8 @@ main {
 }
 
 .kartu {
-  background: #12273a;
-  border: 1px solid #214a66;
+  background: var(--putih-bersih);
+  border: 1px solid var(--garis);
   border-radius: 16px;
   padding: 25px;
    min-height: 170px;
@@ -44,7 +61,7 @@ main {
 }
 
 .harga {
-  color: #4cb8ff;
+  color: var(--biru-aksi);
   font-weight: bold;
 }
 
@@ -57,17 +74,17 @@ main {
 .jumlah button {
   width: 40px;
   height: 40px;
-  background: #163750;
-  color: #4cb8ff;
-  border: 1px solid #214a66;
+  background: var(--biru-tua);
+  color: var(--putih-bersih);
+  border: 1px solid var(--biru-tua);
   border-radius: 8px;
   cursor: pointer;
 }
 
 .btn {
   display: inline-block;
-  background: #4cb8ff;
-  color: #12273a;
+  background: var(--biru-aksi);
+  color: var(--putih-bersih);
   text-decoration: none;
   padding: 12px 24px;
   border-radius: 8px;
@@ -82,4 +99,146 @@ main {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 18px;
+}
+
+body {
+    background: var(--putih);
+    color: var(--biru-tua);
+}
+
+/* Card produk */
+.kartu {
+    box-shadow: 0 8px 25px rgba(18, 52, 74, 0.07);
+    transition: 0.3s ease;
+}
+
+.kartu:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 30px rgba(18, 52, 74, 0.12);
+}
+
+/* Tombol */
+.jumlah button {
+    transition: 0.25s ease;
+}
+
+.jumlah button:hover {
+    background: var(--biru-aksi);
+}
+
+/* Tombol lanjut */
+.btn:hover {
+    background: var(--biru-tua);
+    color: var(--putih-bersih);
+}
+
+
+/* =================================
+   PERBAIKAN TAMPILAN CARD PRODUK
+================================= */
+
+#products .card {
+    background: #FFFFFF;
+    border: 1px solid #E0EDF4;
+    border-radius: 20px;
+    padding: 25px;
+    min-height: 220px;
+    box-shadow: 0 8px 25px rgba(18, 52, 74, 0.07);
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+#products .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 30px rgba(18, 52, 74, 0.12);
+}
+
+#products .card h3 {
+    color: #12344A;
+    font-size: 19px;
+}
+
+#products .card p {
+    color: #6B8293;
+}
+
+#products .price {
+    color: #087EAF;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+#products .qty {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: #BDEBFA;
+    padding: 8px;
+    border-radius: 12px;
+    width: fit-content;
+}
+
+#products .qty button {
+    background: #12344A;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 9px;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+}
+
+#products .qty span {
+    color: #12344A;
+    font-weight: bold;
+    min-width: 15px;
+    text-align: center;
+}
+
+
+/* =================================
+   RESPONSIVE PRODUK
+================================= */
+
+/* Tablet */
+@media (max-width: 1000px) {
+    #products {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #produk {
+        padding: 35px 20px;
+    }
+}
+
+/* HP */
+@media (max-width: 600px) {
+    #products {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    #produk {
+        width: 100%;
+        padding: 30px 16px 45px;
+        box-sizing: border-box;
+    }
+
+    #produk h2 {
+        font-size: 27px;
+    }
+
+    #produk .sub {
+        font-size: 14px;
+    }
+
+    #products .card {
+        width: 100%;
+        min-width: 0;
+    }
+
+    #produk > .btn {
+        width: 100%;
+        box-sizing: border-box;
+    }
 }

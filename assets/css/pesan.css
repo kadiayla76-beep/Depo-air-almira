@@ -1,0 +1,47 @@
+
+#pesan {
+    max-width: 700px;
+    margin: 40px auto;
+    padding: 24px;
+}
+
+#pesan .card {
+    background: #12273a;
+    border: 1px solid #214a66;
+    border-radius: 18px;
+    padding: 25px;
+}
+
+#pesan label {
+    display: block;
+    margin-top: 18px;
+    margin-bottom: 8px;
+    color: white;
+}
+
+#pesan input,
+#pesan select,
+#pesan textarea {
+    width: 100%;
+    padding: 12px;
+    box-sizing: border-box;
+    border: 1px solid #214a66;
+    border-radius: 8px;
+    background: #163750;
+    color: white;
+}
+
+#pesan .tot {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 24px;
+    padding: 18px 0;
+    border-top: 1px solid #214a66;
+    font-weight: bold;
+}
+
+#pesan .err {
+    display: none;
+    color: #ff7777;
+    margin: 12px 0;
+}

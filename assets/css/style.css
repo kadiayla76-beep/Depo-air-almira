@@ -1,3 +1,22 @@
+  
+/* =================================
+   PALET WARNA UTAMA ALMIRA
+================================= */
+
+:root {
+    --biru-muda: #BDEBFA;
+    --biru-tua: #12344A;
+    --cokelat-muda: #D9B995;
+    --putih: #F7FBFD;
+    --biru-aksi: #087EAF;
+
+    --teks-utama: #12344A;
+    --teks-kedua: #6B8293;
+
+    --putih-bersih: #FFFFFF;
+    --garis: #E0EDF4;
+}
+
   :root{
       --bg:#f4faff;
       --card:#fff;

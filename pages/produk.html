@@ -35,12 +35,136 @@
 
 <main class="w">
   <section id="produk">
-    <h2>Harga</h2>
-    <p class="sub">Tekan + atau − untuk mengatur jumlah. Total terhitung otomatis.</p>
-    <div class="grid" id="products"></div>
 
-    <a class="btn" href="/pages/pesan.html">Lanjut ke Pemesanan</a>
-  </section>
+    <!-- JUDUL HALAMAN -->
+    <div class="produk-heading">
+        <h2>Pilih Galon & Pengiriman</h2>
+        <p>
+            Sebelum melanjutkan ke pemesanan, pilih jenis galon
+            dan metode pengiriman sesuai kebutuhanmu.
+        </p>
+    </div>
+
+    <!-- PILIH JENIS GALON -->
+    <div class="produk-grid" id="products">
+
+        <!-- CARD GALON KRAN -->
+        <div class="product-card">
+
+            <div class="product-image">
+                <img
+                    src="/assets/image/galon-kran.png"
+                    alt="Galon air minum dengan keran">
+            </div>
+
+            <div class="product-info">
+                <h3>Galon Kran</h3>
+                <p>Galon air minum dengan keran praktis.</p>
+            </div>
+
+            <div class="qty">
+                <button type="button"
+                    data-id="galon-kran"
+                    data-action="kurang"
+                    aria-label="Kurangi galon kran">−</button>
+
+                <span id="jumlah-galon-kran">0</span>
+
+                <button type="button"
+                    data-id="galon-kran"
+                    data-action="tambah"
+                    aria-label="Tambah galon kran">+</button>
+            </div>
+
+        </div>
+
+        <!-- CARD GALON BIASA -->
+        <div class="product-card">
+
+            <div class="product-image">
+                <img
+                    src="/assets/image/galon-biasa.png"
+                    alt="Galon air minum biasa">
+            </div>
+
+            <div class="product-info">
+                <h3>Galon Biasa</h3>
+                <p>Galon air minum standar untuk kebutuhan sehari-hari.</p>
+            </div>
+
+            <div class="qty">
+                <button type="button"
+                    data-id="galon-biasa"
+                    data-action="kurang"
+                    aria-label="Kurangi galon biasa">−</button>
+
+                <span id="jumlah-galon-biasa">0</span>
+
+                <button type="button"
+                    data-id="galon-biasa"
+                    data-action="tambah"
+                    aria-label="Tambah galon biasa">+</button>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- PILIH PENGIRIMAN -->
+    <div class="pengiriman-section">
+
+        <h3>Pilih Metode Pengiriman</h3>
+        <p>Harga isi ulang menyesuaikan metode pengiriman.</p>
+
+        <div class="pengiriman-grid">
+
+            <label class="pengiriman-card">
+                <input
+                    type="radio"
+                    name="pengiriman"
+                    value="ambil"
+                    checked>
+
+                <span class="pengiriman-icon">🛍️</span>
+                <strong>Ambil Sendiri</strong>
+                <span>Datang langsung ke depo</span>
+                <b>Rp4.000 / galon</b>
+            </label>
+
+            <label class="pengiriman-card">
+                <input
+                    type="radio"
+                    name="pengiriman"
+                    value="antar">
+
+                <span class="pengiriman-icon">🚚</span>
+                <strong>Diantar ke Rumah</strong>
+                <span>Pesanan diantar ke alamatmu</span>
+                <b>Rp5.000 / galon</b>
+            </label>
+
+        </div>
+
+    </div>
+
+    <!-- TOTAL PESANAN -->
+    <div class="total-produk">
+        <div>
+            <span>Total sementara</span>
+            <h3 id="totalProduk">Rp0</h3>
+        </div>
+
+        <p id="detailProduk">
+            Silakan pilih jenis galon dan jumlahnya.
+        </p>
+    </div>
+
+    <!-- TOMBOL LANJUT -->
+    <a class="btn" href="/pages/pesan.html">
+        Lanjut ke Pemesanan
+    </a>
+
+</section>
 </main>
 
 <footer class="footer">
@@ -78,6 +202,6 @@
   </div>
 </footer>
 
-<script src="/assets/js/script.js"></script>
+<script src="/assets/js/produk.js" defer></script>
 </body>
 </html>
